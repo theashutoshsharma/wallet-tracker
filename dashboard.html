@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wallet Tracker</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f8f9fa;
+            color: #1a1a1a;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+
+        header {
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left {
+            flex: 1;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .user-email {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .logout-btn {
+            padding: 8px 16px;
+            background: white;
+            color: #374151;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .logout-btn:hover {
+            background: #f9fafb;
+            border-color: #9ca3af;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #0a0a0a;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 15px;
+            color: #6b7280;
+            font-weight: 400;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 32px;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 0;
+        }
+
+        .tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            background: transparent;
+            border: none;
+            font-size: 15px;
+            font-weight: 500;
+            color: #6b7280;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+            position: relative;
+            top: 1px;
+        }
+
+        .tab:hover {
+            color: #374151;
+        }
+
+        .tab.active {
+            color: #0a0a0a;
+            border-bottom-color: #0a0a0a;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Add wallet form */
+        .add-wallet-form {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 24px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .add-wallet-form input {
+            flex: 1;
+            padding: 10px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: 'SF Mono', 'Roboto Mono', 'Courier New', monospace;
+            transition: border-color 0.2s ease;
+        }
+
+        .add-wallet-form input:focus {
+            outline: none;
+            border-color: #0a0a0a;
+        }
+
+        .add-wallet-form input::placeholder {
+            color: #9ca3af;
+        }
+
+        .btn-primary {
+            padding: 10px 20px;
+            background: #0a0a0a;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .btn-primary:hover {
+            background: #374151;
+        }
+
+        /* Sections */
+        .section {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 0;
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            background: #fafafa;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #374151;
+            letter-spacing: 0.3px;
+        }
+
+        .fetch-all-btn {
+            padding: 8px 16px;
+            background: #f3f4f6;
+            color: #374151;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .fetch-all-btn:hover {
+            background: #e5e7eb;
+            border-color: #d1d5db;
+        }
+
+        /* Wallet rows */
+        .wallet-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 20px;
+            border-bottom: 1px solid #f3f4f6;
+            transition: background 0.1s ease;
+        }
+
+        .wallet-row:last-child {
+            border-bottom: none;
+        }
+
+        .wallet-row:hover {
+            background: #fafafa;
+        }
+
+        .wallet-number {
+            font-weight: 600;
+            min-width: 32px;
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+        .wallet-address {
+            font-family: 'SF Mono', 'Roboto Mono', 'Courier New', monospace;
+            font-size: 13px;
+            color: #374151;
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .fetch-btn {
+            padding: 6px 14px;
+            background: white;
+            color: #374151;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .fetch-btn:hover {
+            background: #f9fafb;
+            border-color: #9ca3af;
+        }
+
+        .delete-btn {
+            padding: 6px 12px;
+            background: white;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .delete-btn:hover {
+            background: #fef2f2;
+            border-color: #fca5a5;
+        }
+
+        /* Results */
+        .wallet-results {
+            flex: 1;
+            font-size: 13px;
+            min-width: 0;
+        }
+
+        .chain {
+            margin: 4px 0;
+            padding: 8px 12px;
+            background: #f9fafb;
+            border-radius: 6px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .chain-name {
+            font-weight: 600;
+            color: #374151;
+            margin-right: 8px;
+        }
+
+        .token {
+            display: inline-block;
+            margin-right: 16px;
+            color: #4b5563;
+            font-size: 13px;
+        }
+
+        .btc-balance {
+            color: #f59e0b;
+            font-weight: 600;
+        }
+
+        .loading {
+            color: #9ca3af;
+            font-style: italic;
+        }
+
+        .error {
+            color: #dc2626;
+            font-size: 13px;
+        }
+
+        /* Last transaction */
+        .last-tx {
+            margin-top: 8px;
+            padding: 8px 12px;
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+
+        .tx-label {
+            font-weight: 600;
+            color: #0369a1;
+            margin-right: 6px;
+        }
+
+        .tx-value {
+            color: #374151;
+            font-family: 'SF Mono', 'Roboto Mono', monospace;
+        }
+
+        .tx-date {
+            color: #6b7280;
+            margin-left: 12px;
+            font-size: 11px;
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 48px 24px;
+            color: #9ca3af;
+        }
+
+        .empty-state p {
+            font-size: 14px;
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 24px 16px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .add-wallet-form {
+                flex-direction: column;
+            }
+
+            .add-wallet-form input {
+                width: 100%;
+            }
+
+            .wallet-row {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .wallet-address {
+                flex-basis: 100%;
+                order: 2;
+                white-space: normal;
+                word-break: break-all;
+            }
+
+            .wallet-results {
+                flex-basis: 100%;
+                order: 3;
+            }
+
+            .section-header {
+                flex-direction: column;
+                gap: 12px;
+                align-items: flex-start;
+            }
+
+            .fetch-all-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-left">
+                <h1>Wallet Tracker</h1>
+                <p class="subtitle">Monitor multi-chain wallet balances</p>
+            </div>
+            <div class="header-right">
+                <span class="user-email" id="user-email"></span>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </header>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('evm')">EVM Chains</button>
+            <button class="tab" onclick="showTab('btc')">Bitcoin</button>
+        </div>
+        
+        <div id="evm-tab" class="tab-content active">
+            <div class="add-wallet-form">
+                <input type="text" id="evm-address-input" placeholder="0x... wallet address">
+                <button class="btn-primary" onclick="addEvmWallet()">Add Wallet</button>
+            </div>
+            <div id="wallet-list"></div>
+        </div>
+        
+        <div id="btc-tab" class="tab-content">
+            <div class="add-wallet-form">
+                <input type="text" id="btc-address-input" placeholder="Bitcoin address or xpub">
+                <button class="btn-primary" onclick="addBtcWallet()">Add Wallet</button>
+            </div>
+            <div id="btc-wallet-list"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = window.location.hostname === 'localhost' ? 'http://localhost:3000' : '';
+        const API_KEY = 'whL_AswAH1nhjdwrl5rgk';
+        const MIN_USD_VALUE = 0.4;
+        
+        let WALLETS = [];
+        let BTC_WALLETS = [];
+        let AUTH_TOKEN = null;
+
+        // ============== AUTH CHECK ==============
+        async function checkAuth() {
+            // Check for OAuth callback with access_token in URL hash
+            const hash = window.location.hash;
+            if (hash && hash.includes('access_token=')) {
+                const params = new URLSearchParams(hash.substring(1));
+                const accessToken = params.get('access_token');
+                
+                if (accessToken) {
+                    localStorage.setItem('auth_token', accessToken);
+                    // Clean URL by removing hash
+                    window.history.replaceState(null, '', window.location.pathname);
+                    AUTH_TOKEN = accessToken;
+                }
+            }
+            
+            AUTH_TOKEN = localStorage.getItem('auth_token');
+            
+            if (!AUTH_TOKEN) {
+                window.location.href = '/login.html';
+                return false;
+            }
+
+            try {
+                const res = await fetch(`${API_BASE}/api/auth/session`, {
+                    headers: {
+                        'Authorization': `Bearer ${AUTH_TOKEN}`
+                    }
+                });
+
+                const data = await res.json();
+
+                if (!data.authenticated) {
+                    localStorage.removeItem('auth_token');
+                    localStorage.removeItem('user');
+                    window.location.href = '/login.html';
+                    return false;
+                }
+
+                // Display user email
+                document.getElementById('user-email').textContent = data.user.email;
+                return true;
+            } catch (err) {
+                localStorage.removeItem('auth_token');
+                localStorage.removeItem('user');
+                window.location.href = '/login.html';
+                return false;
+            }
+        }
+
+        async function logout() {
+            try {
+                await fetch(`${API_BASE}/api/auth/logout`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${AUTH_TOKEN}`
+                    }
+                });
+            } catch (e) {
+                console.error('Logout error:', e);
+            }
+
+            localStorage.removeItem('auth_token');
+            localStorage.removeItem('user');
+            window.location.href = '/login.html';
+        }
+
+        // Helper to make authenticated requests
+        async function authFetch(url, options = {}) {
+            if (!options.headers) {
+                options.headers = {};
+            }
+            options.headers['Authorization'] = `Bearer ${AUTH_TOKEN}`;
+            return fetch(url, options);
+        }
+
+        // ============== TAB SWITCHING ==============
+        function showTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            
+            if (tab === 'evm') {
+                document.querySelectorAll('.tab')[0].classList.add('active');
+                document.getElementById('evm-tab').classList.add('active');
+            } else {
+                document.querySelectorAll('.tab')[1].classList.add('active');
+                document.getElementById('btc-tab').classList.add('active');
+            }
+        }
+
+        // ============== WALLET MANAGEMENT ==============
+        async function loadWalletsFromDB() {
+            try {
+                const evmRes = await authFetch(`${API_BASE}/api/wallets?chain=evm`);
+                const evmData = await evmRes.json();
+                WALLETS = evmData.wallets.map(w => ({ id: w.id, address: w.address, counter: w.counter || 0 }));
+                
+                const btcRes = await authFetch(`${API_BASE}/api/wallets?chain=btc`);
+                const btcData = await btcRes.json();
+                BTC_WALLETS = btcData.wallets.map(w => ({ id: w.id, address: w.address, counter: w.counter || 0 }));
+                
+                renderWallets();
+                renderBtcWallets();
+            } catch (e) {
+                console.error('Failed to load wallets:', e);
+                alert('Failed to load wallets from database');
+            }
+        }
+
+        async function addEvmWallet() {
+            const input = document.getElementById('evm-address-input');
+            const address = input.value.trim();
+            
+            if (!address || !address.startsWith('0x')) {
+                alert('Please enter a valid EVM address starting with 0x');
+                return;
+            }
+            
+            try {
+                const res = await authFetch(`${API_BASE}/api/wallets`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ address, chain: 'evm' })
+                });
+                
+                const data = await res.json();
+                
+                if (!res.ok) {
+                    // Check for wallet limit error
+                    if (data.message) {
+                        alert(data.message);
+                    } else {
+                        alert(data.error || 'Failed to add wallet');
+                    }
+                    return;
+                }
+                
+                input.value = '';
+                await loadWalletsFromDB();
+            } catch (e) {
+                alert('Failed to add wallet: ' + e.message);
+            }
+        }
+
+        async function addBtcWallet() {
+            const input = document.getElementById('btc-address-input');
+            const address = input.value.trim();
+            
+            if (!address) {
+                alert('Please enter a Bitcoin address or xpub');
+                return;
+            }
+            
+            try {
+                const res = await authFetch(`${API_BASE}/api/wallets`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ address, chain: 'btc' })
+                });
+                
+                const data = await res.json();
+                
+                if (!res.ok) {
+                    // Check for wallet limit error
+                    if (data.message) {
+                        alert(data.message);
+                    } else {
+                        alert(data.error || 'Failed to add wallet');
+                    }
+                    return;
+                }
+                
+                input.value = '';
+                await loadWalletsFromDB();
+            } catch (e) {
+                alert('Failed to add wallet: ' + e.message);
+            }
+        }
+
+        async function deleteWallet(id, chain) {
+            if (!confirm('Are you sure you want to delete this wallet?')) return;
+            
+            try {
+                const res = await authFetch(`${API_BASE}/api/wallets?id=${id}`, {
+                    method: 'DELETE'
+                });
+                
+                if (!res.ok) {
+                    alert('Failed to delete wallet');
+                    return;
+                }
+                
+                await loadWalletsFromDB();
+            } catch (e) {
+                alert('Failed to delete wallet: ' + e.message);
+            }
+        }
+
+        // ============== EVM TRACKER ==============
+        const CHAINS = [
+            { name: 'Ethereum', url: `https://eth-mainnet.g.alchemy.com/v2/${API_KEY}`, geckoId: 'ethereum', nativeId: 'ethereum' },
+            { name: 'Polygon', url: `https://polygon-mainnet.g.alchemy.com/v2/${API_KEY}`, geckoId: 'polygon-pos', nativeId: 'matic-network' },
+            { name: 'BNB Chain', url: `https://bnb-mainnet.g.alchemy.com/v2/${API_KEY}`, geckoId: 'binance-smart-chain', nativeId: 'binancecoin' },
+            { name: 'Arbitrum', url: `https://arb-mainnet.g.alchemy.com/v2/${API_KEY}`, geckoId: 'arbitrum-one', nativeId: 'ethereum' },
+            { name: 'Optimism', url: `https://opt-mainnet.g.alchemy.com/v2/${API_KEY}`, geckoId: 'optimistic-ethereum', nativeId: 'ethereum' },
+            { name: 'Base', url: `https://base-mainnet.g.alchemy.com/v2/${API_KEY}`, geckoId: 'base', nativeId: 'ethereum' },
+            { name: 'Avalanche', url: `https://avax-mainnet.g.alchemy.com/v2/${API_KEY}`, geckoId: 'avalanche', nativeId: 'avalanche-2' },
+            { name: 'zkSync', url: `https://zksync-mainnet.g.alchemy.com/v2/${API_KEY}`, geckoId: 'zksync', nativeId: 'ethereum' }
+        ];
+
+        const SYMBOL_TO_GECKO = {
+            'WETH': 'ethereum', 'ETH': 'ethereum', 'WBTC': 'wrapped-bitcoin', 'BTC': 'bitcoin',
+            'USDC': 'usd-coin', 'USDT': 'tether', 'DAI': 'dai', 'MATIC': 'matic-network',
+            'WMATIC': 'matic-network', 'POL': 'matic-network', 'LINK': 'chainlink', 'UNI': 'uniswap', 'AAVE': 'aave',
+            'CRV': 'curve-dao-token', 'SUSHI': 'sushi', 'COMP': 'compound-governance-token',
+            'MKR': 'maker', 'SNX': 'synthetix-network-token', 'GRT': 'the-graph', 'LDO': 'lido-dao',
+            'ARB': 'arbitrum', 'OP': 'optimism', 'FRAX': 'frax', 'LUSD': 'liquity-usd',
+            'BUSD': 'binance-usd', 'stETH': 'staked-ether', 'wstETH': 'wrapped-steth',
+            'rETH': 'rocket-pool-eth', 'cbETH': 'coinbase-wrapped-staked-eth',
+            'BNB': 'binancecoin', 'WBNB': 'binancecoin', 'AVAX': 'avalanche-2', 'WAVAX': 'avalanche-2',
+            'CAKE': 'pancakeswap-token', 'XVS': 'venus', 'ALPACA': 'alpaca-finance',
+            'JOE': 'joe', 'PNG': 'pangolin', 'QI': 'benqi', 'GMX': 'gmx', 'PENDLE': 'pendle'
+        };
+
+        let priceCache = {};
+        let clickCounts = {};
+        const SECTION_SIZE = 20;
+
+        function renderWallets() {
+            const list = document.getElementById('wallet-list');
+            if (WALLETS.length === 0) {
+                list.innerHTML = '<div class="empty-state"><p>No EVM wallets added yet</p></div>';
+                return;
+            }
+            
+            const totalSections = Math.ceil(WALLETS.length / SECTION_SIZE);
+            let html = '';
+            
+            for (let s = 0; s < totalSections; s++) {
+                const start = s * SECTION_SIZE;
+                const end = Math.min(start + SECTION_SIZE, WALLETS.length);
+                const sectionWallets = WALLETS.slice(start, end);
+                
+                html += `<div class="section">
+                    <div class="section-header">
+                        <span class="section-title">SECTION ${s + 1} — WALLETS ${start + 1}–${end}</span>
+                        <button class="fetch-all-btn" onclick="fetchSection(${s})">Fetch All</button>
+                    </div>`;
+                
+                sectionWallets.forEach((wallet, idx) => {
+                    const globalIdx = start + idx;
+                    html += `<div class="wallet-row">
+                        <span class="wallet-number">${globalIdx + 1}</span>
+                        <span class="wallet-address">${wallet.address}</span>
+                        <button class="fetch-btn" id="btn-${globalIdx}" onclick="fetchWallet('${wallet.address}', ${globalIdx}, '${wallet.id}')">Fetch (${wallet.counter})</button>
+                        <button class="delete-btn" onclick="deleteWallet('${wallet.id}', 'evm')">Delete</button>
+                        <div class="wallet-results" id="result-${globalIdx}"></div>
+                    </div>`;
+                });
+                
+                html += '</div>';
+            }
+            
+            list.innerHTML = html;
+        }
+
+        async function fetchSection(sectionIndex) {
+            const start = sectionIndex * SECTION_SIZE;
+            const end = Math.min(start + SECTION_SIZE, WALLETS.length);
+            for (let i = start; i < end; i++) {
+                fetchWallet(WALLETS[i].address, i, WALLETS[i].id);
+            }
+        }
+
+        async function fetchWallet(address, index, walletId) {
+            // Update counter in database
+            try {
+                const res = await authFetch(`${API_BASE}/api/wallets?id=${walletId}`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                const data = await res.json();
+                if (res.ok && data.wallet) {
+                    WALLETS[index].counter = data.wallet.counter;
+                    document.getElementById(`btn-${index}`).textContent = `Fetch (${data.wallet.counter})`;
+                }
+            } catch (e) {
+                console.error('Failed to update counter:', e);
+            }
+            
+            const resultDiv = document.getElementById(`result-${index}`);
+            resultDiv.innerHTML = '<span class="loading">Loading...</span>';
+            
+            let html = '';
+            let lastTxHtml = '';
+            
+            // Fetch last transaction
+            try {
+                const txData = await getLastTransaction(address);
+                if (txData) {
+                    const date = new Date(txData.timestamp * 1000);
+                    const dateStr = date.toLocaleString();
+                    lastTxHtml = `<div class="last-tx">
+                        <span class="tx-label">Last TX:</span>
+                        <span class="tx-value">${txData.value} ${txData.symbol}</span>
+                        <span class="tx-date">${dateStr}</span>
+                    </div>`;
+                }
+            } catch (e) {
+                console.error('Failed to fetch last transaction:', e);
+            }
+            
+            for (const chain of CHAINS) {
+                try {
+                    const [nativeData, tokens] = await Promise.all([
+                        getNativeBalance(chain.url, address),
+                        getTokenBalances(chain.url, address)
+                    ]);
+                    
+                    const neededIds = [chain.nativeId];
+                    for (const token of tokens) {
+                        const geckoId = SYMBOL_TO_GECKO[token.symbol?.toUpperCase()];
+                        if (geckoId) neededIds.push(geckoId);
+                    }
+                    
+                    await fetchPricesByIds(neededIds);
+                    
+                    const contracts = tokens.map(t => t.contract.toLowerCase());
+                    const contractPrices = await getTokenPrices(chain.geckoId, contracts);
+                    
+                    const nativePrice = priceCache[chain.nativeId]?.usd || 0;
+                    const nativeUsdValue = nativeData.balance * nativePrice;
+                    
+                    let chainTokens = [];
+                    
+                    if (nativeUsdValue >= MIN_USD_VALUE) {
+                        chainTokens.push(`Native: ${nativeData.balance.toFixed(4)} ($${nativeUsdValue.toFixed(2)})`);
+                    }
+                    
+                    for (const token of tokens) {
+                        let price = contractPrices[token.contract.toLowerCase()]?.usd || 0;
+                        if (price === 0) {
+                            const geckoId = SYMBOL_TO_GECKO[token.symbol?.toUpperCase()];
+                            if (geckoId) price = priceCache[geckoId]?.usd || 0;
+                        }
+                        const usdValue = token.balance * price;
+                        if (usdValue >= MIN_USD_VALUE) {
+                            chainTokens.push(`${token.symbol || '???'}: ${token.balance.toFixed(4)} ($${usdValue.toFixed(2)})`);
+                        }
+                    }
+                    
+                    if (chainTokens.length > 0) {
+                        html += `<div class="chain"><span class="chain-name">${chain.name}:</span> ${chainTokens.map(t => `<span class="token">${t}</span>`).join('')}</div>`;
+                    }
+                } catch (e) {}
+            }
+            
+            resultDiv.innerHTML = lastTxHtml + (html || '<span class="loading">No assets ≥ $0.40</span>');
+        }
+
+        async function getLastTransaction(address) {
+            try {
+                // Using Alchemy's getAssetTransfers API
+                const res = await fetch(`https://eth-mainnet.g.alchemy.com/v2/${API_KEY}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        jsonrpc: '2.0',
+                        id: 1,
+                        method: 'alchemy_getAssetTransfers',
+                        params: [{
+                            fromBlock: '0x0',
+                            toBlock: 'latest',
+                            fromAddress: address,
+                            category: ['external', 'internal', 'erc20', 'erc721', 'erc1155'],
+                            maxCount: '0x1',
+                            order: 'desc'
+                        }]
+                    })
+                });
+                const data = await res.json();
+                
+                if (data.result && data.result.transfers && data.result.transfers.length > 0) {
+                    const tx = data.result.transfers[0];
+                    const value = tx.value || 0;
+                    const asset = tx.asset || 'ETH';
+                    
+                    // Get block timestamp
+                    const blockRes = await fetch(`https://eth-mainnet.g.alchemy.com/v2/${API_KEY}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            jsonrpc: '2.0',
+                            id: 1,
+                            method: 'eth_getBlockByNumber',
+                            params: [tx.blockNum, false]
+                        })
+                    });
+                    const blockData = await blockRes.json();
+                    const timestamp = parseInt(blockData.result.timestamp, 16);
+                    
+                    return {
+                        value: value.toFixed(6),
+                        symbol: asset,
+                        timestamp: timestamp,
+                        hash: tx.hash
+                    };
+                }
+                return null;
+            } catch (e) {
+                console.error('Transaction fetch error:', e);
+                return null;
+            }
+        }
+
+        async function fetchPricesByIds(ids) {
+            if (ids.length === 0) return {};
+            const uniqueIds = [...new Set(ids)];
+            const uncached = uniqueIds.filter(id => !(id in priceCache));
+            if (uncached.length > 0) {
+                try {
+                    const res = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${uncached.join(',')}&vs_currencies=usd`);
+                    const data = await res.json();
+                    Object.assign(priceCache, data);
+                } catch {}
+            }
+            return priceCache;
+        }
+
+        async function getTokenPrices(geckoId, contracts) {
+            if (contracts.length === 0) return {};
+            try {
+                const res = await fetch(`https://api.coingecko.com/api/v3/simple/token_price/${geckoId}?contract_addresses=${contracts.join(',')}&vs_currencies=usd`);
+                return await res.json();
+            } catch { return {}; }
+        }
+
+        async function getNativeBalance(url, address) {
+            const res = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_getBalance', params: [address, 'latest'] })
+            });
+            const data = await res.json();
+            if (data.error) throw new Error(data.error.message);
+            return { balance: Number(BigInt(data.result)) / 1e18 };
+        }
+
+        async function getTokenBalances(url, address) {
+            const res = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'alchemy_getTokenBalances', params: [address] })
+            });
+            const data = await res.json();
+            if (data.error) throw new Error(data.error.message);
+            
+            const tokens = [];
+            for (const token of data.result.tokenBalances || []) {
+                if (token.tokenBalance === '0x0' || token.tokenBalance === '0x0000000000000000000000000000000000000000000000000000000000000000') continue;
+                const metadata = await getTokenMetadata(url, token.contractAddress);
+                const balance = Number(BigInt(token.tokenBalance)) / Math.pow(10, metadata.decimals || 18);
+                if (balance > 0.000001) {
+                    tokens.push({ contract: token.contractAddress, symbol: metadata.symbol, balance });
+                }
+            }
+            return tokens;
+        }
+
+        async function getTokenMetadata(url, contractAddress) {
+            const res = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'alchemy_getTokenMetadata', params: [contractAddress] })
+            });
+            const data = await res.json();
+            return data.result || {};
+        }
+
+        // ============== BITCOIN TRACKER ==============
+        let btcPrice = 0;
+
+        function renderBtcWallets() {
+            const list = document.getElementById('btc-wallet-list');
+            
+            if (BTC_WALLETS.length === 0) {
+                list.innerHTML = '<div class="empty-state"><p>No Bitcoin wallets added yet</p></div>';
+                return;
+            }
+            
+            const totalSections = Math.ceil(BTC_WALLETS.length / SECTION_SIZE);
+            let html = '';
+            
+            for (let s = 0; s < totalSections; s++) {
+                const start = s * SECTION_SIZE;
+                const end = Math.min(start + SECTION_SIZE, BTC_WALLETS.length);
+                const sectionWallets = BTC_WALLETS.slice(start, end);
+                
+                html += `<div class="section">
+                    <div class="section-header">
+                        <span class="section-title">SECTION ${s + 1} — WALLETS ${start + 1}–${end}</span>
+                        <button class="fetch-all-btn" onclick="fetchBtcSection(${s})">Fetch All</button>
+                    </div>`;
+                
+                sectionWallets.forEach((wallet, idx) => {
+                    const globalIdx = start + idx;
+                    const isXpub = wallet.address.startsWith('xpub') || wallet.address.startsWith('ypub') || wallet.address.startsWith('zpub');
+                    const type = isXpub ? '[xpub]' : '[addr]';
+                    html += `<div class="wallet-row">
+                        <span class="wallet-number">${globalIdx + 1}</span>
+                        <span class="wallet-address">${type} ${wallet.address}</span>
+                        <button class="fetch-btn" id="btc-btn-${globalIdx}" onclick="fetchBtcWallet('${wallet.address}', ${globalIdx}, '${wallet.id}')">Fetch (${wallet.counter})</button>
+                        <button class="delete-btn" onclick="deleteWallet('${wallet.id}', 'btc')">Delete</button>
+                        <div class="wallet-results" id="btc-result-${globalIdx}"></div>
+                    </div>`;
+                });
+                
+                html += '</div>';
+            }
+            
+            list.innerHTML = html;
+        }
+
+        async function fetchBtcSection(sectionIndex) {
+            const start = sectionIndex * SECTION_SIZE;
+            const end = Math.min(start + SECTION_SIZE, BTC_WALLETS.length);
+            for (let i = start; i < end; i++) {
+                fetchBtcWallet(BTC_WALLETS[i].address, i, BTC_WALLETS[i].id);
+            }
+        }
+
+        async function fetchBtcWallet(address, index, walletId) {
+            // Update counter in database
+            try {
+                const res = await authFetch(`${API_BASE}/api/wallets?id=${walletId}`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                const data = await res.json();
+                if (res.ok && data.wallet) {
+                    BTC_WALLETS[index].counter = data.wallet.counter;
+                    document.getElementById(`btc-btn-${index}`).textContent = `Fetch (${data.wallet.counter})`;
+                }
+            } catch (e) {
+                console.error('Failed to update counter:', e);
+            }
+            
+            const resultDiv = document.getElementById(`btc-result-${index}`);
+            resultDiv.innerHTML = '<span class="loading">Loading...</span>';
+            
+            try {
+                if (btcPrice === 0) {
+                    const priceRes = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd');
+                    const priceData = await priceRes.json();
+                    btcPrice = priceData.bitcoin?.usd || 0;
+                }
+                
+                let satoshis = 0;
+                const isXpub = address.startsWith('xpub') || address.startsWith('ypub') || address.startsWith('zpub');
+                
+                if (isXpub) {
+                    const res = await fetch(`https://blockchain.info/balance?active=${address}&cors=true`);
+                    const data = await res.json();
+                    satoshis = data[address]?.final_balance || 0;
+                } else {
+                    const res = await fetch(`https://blockstream.info/api/address/${address}`);
+                    const data = await res.json();
+                    satoshis = (data.chain_stats?.funded_txo_sum || 0) - (data.chain_stats?.spent_txo_sum || 0);
+                }
+                
+                const btcBalance = satoshis / 100000000;
+                const usdValue = btcBalance * btcPrice;
+                
+                if (usdValue >= MIN_USD_VALUE) {
+                    resultDiv.innerHTML = `<span class="btc-balance">BTC: ${btcBalance.toFixed(8)} ($${usdValue.toFixed(2)})</span>`;
+                } else {
+                    resultDiv.innerHTML = '<span class="loading">No BTC ≥ $0.40</span>';
+                }
+            } catch (e) {
+                resultDiv.innerHTML = `<span class="error">Error: ${e.message}</span>`;
+            }
+        }
+
+        // Initialize
+        (async function init() {
+            const authenticated = await checkAuth();
+            if (authenticated) {
+                await loadWalletsFromDB();
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Multichain Wallet Tracker
+
+Deploy to Vercel:
+
+```bash
+npm install
+vercel --prod
+```
+
+Set environment variables in Vercel:
+- SUPABASE_URL
+- SUPABASE_ANON_KEY

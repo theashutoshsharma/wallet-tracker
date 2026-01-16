@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wallet Tracker - Monitor Your Multi-Chain Crypto Assets</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            color: #1a1a1a;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 16px 0;
+            z-index: 1000;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #0a0a0a;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-nav {
+            padding: 10px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-login {
+            background: transparent;
+            color: #374151;
+            border: 1px solid #d1d5db;
+        }
+
+        .btn-login:hover {
+            background: #f9fafb;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .btn-signup {
+            background: #0a0a0a;
+            color: white;
+        }
+
+        .btn-signup:hover {
+            background: #374151;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 160px 32px 100px;
+            text-align: center;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 64px;
+            font-weight: 800;
+            color: #0a0a0a;
+            margin-bottom: 24px;
+            letter-spacing: -2px;
+            line-height: 1.1;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #0a0a0a 0%, #4b5563 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 22px;
+            color: #6b7280;
+            max-width: 700px;
+            margin: 0 auto 48px;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-hero {
+            padding: 16px 40px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 12px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #0a0a0a;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #374151;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #374151;
+            border: 2px solid #e5e7eb;
+        }
+
+        .btn-secondary:hover {
+            border-color: #9ca3af;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Features Section */
+        .features {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 32px;
+            animation: fadeInUp 0.8s ease-out 0.3s backwards;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+            margin-top: 48px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+            border-color: #d1d5db;
+        }
+
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 24px;
+        }
+
+        .feature-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0a0a0a;
+            margin-bottom: 12px;
+        }
+
+        .feature-description {
+            font-size: 15px;
+            color: #6b7280;
+            line-height: 1.7;
+        }
+
+        /* Stats Section */
+        .stats {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 60px 32px;
+            text-align: center;
+            background: white;
+            border-radius: 24px;
+            border: 1px solid #e5e7eb;
+            animation: fadeInUp 0.8s ease-out 0.5s backwards;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 48px;
+            margin-top: 40px;
+        }
+
+        .stat-item {
+            padding: 20px;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 800;
+            color: #0a0a0a;
+            margin-bottom: 8px;
+            letter-spacing: -1px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        /* CTA Section */
+        .cta {
+            max-width: 900px;
+            margin: 100px auto 80px;
+            padding: 80px 32px;
+            text-align: center;
+            background: linear-gradient(135deg, #0a0a0a 0%, #374151 100%);
+            border-radius: 24px;
+            color: white;
+            animation: fadeInUp 0.8s ease-out 0.7s backwards;
+        }
+
+        .cta h2 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .cta p {
+            font-size: 18px;
+            color: #d1d5db;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta .btn-hero {
+            background: white;
+            color: #0a0a0a;
+        }
+
+        .cta .btn-hero:hover {
+            background: #f3f4f6;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 32px;
+            text-align: center;
+            color: #9ca3af;
+            font-size: 14px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 42px;
+                letter-spacing: -1px;
+            }
+
+            .hero-subtitle {
+                font-size: 18px;
+            }
+
+            .hero {
+                padding: 120px 24px 60px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .cta h2 {
+                font-size: 32px;
+            }
+
+            .nav-container {
+                padding: 0 24px;
+            }
+
+            .btn-nav {
+                padding: 8px 16px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="/" class="logo">Wallet Tracker</a>
+            <div class="nav-buttons">
+                <a href="/login.html" class="btn-nav btn-login">Login</a>
+                <a href="/login.html?tab=signup" class="btn-nav btn-signup">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>
+            Track Your <span class="gradient-text">Crypto Portfolio</span><br>
+            Across Every Chain
+        </h1>
+        <p class="hero-subtitle">
+            Monitor all your cryptocurrency assets in one place. Real-time balance tracking across multiple blockchains with automatic price updates and comprehensive portfolio insights.
+        </p>
+        <div class="hero-buttons">
+            <a href="/login.html?tab=signup" class="btn-hero btn-primary">Get Started Free</a>
+            <a href="/login.html" class="btn-hero btn-secondary">Login to Dashboard</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🔗</div>
+                <h3 class="feature-title">Multi-Chain Support</h3>
+                <p class="feature-description">
+                    Track assets across Ethereum, Polygon, BNB Chain, Arbitrum, Optimism, Base, Avalanche, zkSync, and Bitcoin in a single unified dashboard.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💎</div>
+                <h3 class="feature-title">Real-Time Pricing</h3>
+                <p class="feature-description">
+                    Get live USD valuations for all your tokens and NFTs with automatic price updates from CoinGecko's comprehensive market data.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3 class="feature-title">Secure & Private</h3>
+                <p class="feature-description">
+                    Your data is protected with industry-standard encryption. We never access your funds—only read public blockchain data.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3 class="feature-title">Transaction History</h3>
+                <p class="feature-description">
+                    View your latest transactions with timestamps and amounts. Track activity across all your wallets from one central location.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3 class="feature-title">Lightning Fast</h3>
+                <p class="feature-description">
+                    Powered by Alchemy's infrastructure, get instant balance updates and portfolio snapshots without any lag or downtime.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🌐</div>
+                <h3 class="feature-title">Up to 250 Wallets</h3>
+                <p class="feature-description">
+                    Monitor multiple addresses across different chains. Perfect for managing personal portfolios, family accounts, or client wallets.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <h2 style="font-size: 36px; font-weight: 800; margin-bottom: 16px; color: #0a0a0a;">Trusted by Crypto Enthusiasts</h2>
+        <p style="color: #6b7280; font-size: 16px; max-width: 600px; margin: 0 auto;">
+            Join users who monitor their assets with confidence and clarity.
+        </p>
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">9+</div>
+                <div class="stat-label">Blockchain Networks</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">250</div>
+                <div class="stat-label">Wallets Per User</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">Real-time</div>
+                <div class="stat-label">Price Updates</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Free to Use</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <h2>Ready to Track Your Crypto?</h2>
+        <p>
+            Create your free account in seconds. No credit card required. Start monitoring your multi-chain portfolio today.
+        </p>
+        <a href="/login.html?tab=signup" class="btn-hero">Create Free Account</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Wallet Tracker. Built with security and privacy in mind.</p>
+    </footer>
+
+    <script>
+        // Check if user is already logged in
+        const token = localStorage.getItem('auth_token');
+        if (token) {
+            // Redirect to dashboard if already logged in
+            window.location.href = '/dashboard.html';
+        }
+    </script>
+</body>
+</html>
